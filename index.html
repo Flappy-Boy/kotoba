@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教材词库 · 言叶 Kotoba</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/words.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="言叶 Kotoba 首页">
+        <span class="brand-mark" lang="ja">言</span>
+        <span><strong>言叶</strong><small>KOTOBA</small></span>
+      </a>
+      <nav aria-label="学习导航">
+        <a class="nav-link active" href="index.html" aria-current="page"><span aria-hidden="true">▤</span> 教材词库</a>
+        <a class="nav-link" href="demo/index.html"><span aria-hidden="true">▷</span> 闯关试练 <span class="nav-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="sidebar-note">新标准日语教程<br><span>智慧版 · 第一册与第二册</span></div>
+    </aside>
+    <main>
+      <header class="hero">
+        <div>
+          <h1>教材词库</h1>
+          <p>按课次回顾单词，也可以用日语、假名或中文查词。</p>
+          <div class="collection"><strong id="word-total">—</strong> 个单词 <span></span> <strong id="lesson-total">—</strong> 课</div>
+        </div>
+        <div class="hero-japanese" lang="ja" aria-hidden="true">ことば</div>
+      </header>
+      <section class="library" aria-label="查找单词">
+        <form id="filters" class="filters" role="search">
+          <label class="search-label">
+            <span>搜索单词</span>
+            <input type="search" id="query" placeholder="例如 自己紹介 / じこしょうかい / 自我介绍" autocomplete="off">
+          </label>
+          <label>
+            <span>册别</span>
+            <select id="volume"><option value="">全部册别</option><option value="1">第一册</option><option value="2">第二册</option></select>
+          </label>
+          <label>
+            <span>课次</span>
+            <select id="lesson"><option value="">全部课次</option></select>
+          </label>
+        </form>
+        <div class="content-grid">
+          <section class="results">
+            <header class="section-bar"><h2>单词列表</h2><p id="result-count" role="status"></p></header>
+            <ul id="word-list"></ul>
+            <div id="empty" class="empty" hidden>
+              <p id="empty-message">没有找到符合条件的单词。</p>
+              <button id="clear" class="secondary" type="button">清除搜索和筛选</button>
+            </div>
+            <nav id="pagination" class="pagination" aria-label="词库分页">
+              <button class="secondary" id="previous" type="button">上一页</button>
+              <span id="page-label"></span>
+              <button class="secondary" id="next" type="button">下一页</button>
+            </nav>
+          </section>
+          <section id="detail" class="detail" aria-label="词条详情" aria-live="polite"></section>
+        </div>
+      </section>
+      <footer class="site-credit">词条发音 · <a href="https://voicevox.hiroshiba.jp/nemo/term/">VOICEVOX Nemo</a>（女声1）</footer>
+    </main>
+  </div>
+</body>
+</html>
